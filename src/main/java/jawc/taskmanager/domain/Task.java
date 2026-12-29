@@ -3,9 +3,22 @@
  */
 package jawc.taskmanager.domain;
 
+import org.springframework.util.Assert;
+
+import java.util.Optional;
+
 public class Task {
     private TaskId id;
     private String title;
-    private String description;
+    private Optional<String> description;
     private TaskStatus status;
+
+    public Task(String title, Optional<String> description) {
+        Assert.notNull(title, "Title cannot be null");
+
+        this.id = new TaskId();
+        this.title = title;
+        this.description = description;
+        this.status = TaskStatus.PENDING;
+    }
 }
