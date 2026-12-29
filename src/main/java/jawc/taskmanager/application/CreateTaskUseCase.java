@@ -7,7 +7,9 @@ import jawc.taskmanager.application.input.CreateTaskInput;
 import jawc.taskmanager.application.output.TaskOutput;
 import jawc.taskmanager.domain.Task;
 import jawc.taskmanager.domain.TaskRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class CreateTaskUseCase {
     private final TaskRepository repository;
 
